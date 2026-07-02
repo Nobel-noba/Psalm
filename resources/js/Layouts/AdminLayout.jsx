@@ -2,7 +2,7 @@ import { Link, usePage } from "@inertiajs/react";
 
 export default function AdminLayout({ children }) {
     const { auth } = usePage().props;
-    const user = auth.user;
+    const user = auth?.user;
 
     return (
         <div className="flex min-h-screen bg-gray-100">
@@ -17,7 +17,7 @@ export default function AdminLayout({ children }) {
                     Dashboard
                 </Link>
 
-                {(user.roles.includes("superadmin") || user.roles.includes("admin")) && (
+                {(user?.roles.includes("superadmin") || user?.roles.includes("admin")) && (
                     <>
                         <Link href="/admin/songs" className="block">
                             Songs
@@ -29,7 +29,7 @@ export default function AdminLayout({ children }) {
                     </>
                 )}
 
-                {(user.roles.includes("superadmin")) && (
+                {(user?.roles.includes("superadmin")) && (
                     <>
                         <Link href="/admin/users" className="block">
                             Users

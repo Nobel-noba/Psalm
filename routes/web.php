@@ -43,6 +43,15 @@ Route::prefix('admin')
     ->middleware(['auth', 'role:superadmin|admin|editor'])
     ->group(function () {
         // admin pages
+        // SONGS CRUD
+        Route::get('/songs', [\App\Http\Controllers\Admin\SongController::class, 'index']);
+        Route::get('/songs/create', [\App\Http\Controllers\Admin\SongController::class, 'create']);
+        Route::post('/songs', [\App\Http\Controllers\Admin\SongController::class, 'store']);
+        Route::get('/songs/{song}/edit', [\App\Http\Controllers\Admin\SongController::class, 'edit']);
+        Route::put('/songs/{song}', [\App\Http\Controllers\Admin\SongController::class, 'update']);
+        Route::delete('/songs/{song}', [\App\Http\Controllers\Admin\SongController::class, 'destroy']);
+
+        Route::get('/songs/{song}', [\App\Http\Controllers\Admin\SongController::class, 'show']);
         Route::get('/dashboard', [DashboardController::class, 'index']);
     });
 
