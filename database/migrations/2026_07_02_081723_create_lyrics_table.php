@@ -22,6 +22,7 @@ return new class extends Migration
         
             $table->string('version_label')
                 ->nullable();
+            $table->fullText('content');
         
             $table->timestamps();
         });

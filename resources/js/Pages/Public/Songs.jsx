@@ -1,4 +1,5 @@
 import PublicLayout from "@/Layouts/PublicLayout";
+import { Link } from "@inertiajs/react";
 
 export default function Songs({ songs }) {
     return (
@@ -7,10 +8,19 @@ export default function Songs({ songs }) {
 
             <div className="space-y-3">
                 {songs.data.map(song => (
-                    <div key={song.id} className="p-4 bg-white shadow">
-                        <h2 className="font-bold">{song.title}</h2>
-                        <p>{song.artist}</p>
-                    </div>
+                    <Link
+                        key={song.id}
+                        href={`/songs/${song.slug}`}
+                        className="block p-4 bg-white shadow hover:bg-gray-50 transition"
+                    >
+                        <div className="font-bold">
+                            {song.title}
+                        </div>
+
+                        <div className="text-sm text-gray-600">
+                            {song.artist}
+                        </div>
+                    </Link>
                 ))}
             </div>
         </PublicLayout>

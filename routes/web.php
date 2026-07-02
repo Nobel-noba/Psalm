@@ -61,6 +61,10 @@ Route::get('/', [HomeController::class, 'index']);
 
 Route::get('/songs', [HomeController::class, 'songs']);
 Route::get('/songs/{song}', [HomeController::class, 'show']);
+Route::get('/search', [HomeController::class, 'search']);
+Route::get('/songs/{song:slug}', [HomeController::class, 'show']);
+Route::get('/categories/{category:slug}', [HomeController::class, 'category']);
+Route::get('/api/search/suggestions', [HomeController::class, 'suggestions']);
 
 
 require __DIR__.'/auth.php';

@@ -8,9 +8,13 @@ use App\Models\Song;
 use App\Models\Category;
 use App\Services\SongService;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class SongController extends Controller
 {
+    use AuthorizesRequests;
+
+    
     public function __construct(
         protected SongService $service
     ) {}
@@ -31,6 +35,7 @@ class SongController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('create', Song::class);
         $data = $request->validate([
             'title' => 'required',
             'artist' => 'required',
@@ -53,6 +58,7 @@ class SongController extends Controller
 
     public function edit(Song $song)
     {
+        $this->authorize('update', $song);
         return inertia('Admin/Songs/Edit', [
             'song' => $song->load(['lyrics', 'categories']),
             'categories' => Category::all(),

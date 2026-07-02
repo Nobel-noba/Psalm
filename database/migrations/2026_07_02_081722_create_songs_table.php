@@ -44,6 +44,7 @@ return new class extends Migration
             $table->index('genre');
             $table->index('language');
             $table->index('status');
+            $table->fullText(['title', 'artist', 'album']);
         });
     }
 

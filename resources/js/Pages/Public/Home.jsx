@@ -9,7 +9,7 @@ export default function Home({ songs }) {
             </h1>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {songs.map(song => (
+                {songs?.map(song => (
                     <Link
                         key={song.id}
                         href={`/songs/${song.slug}`}

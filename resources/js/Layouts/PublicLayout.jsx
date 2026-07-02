@@ -1,4 +1,5 @@
 import { Link } from "@inertiajs/react";
+import SearchBar from "@/Components/Public/SearchBar";
 
 export default function PublicLayout({ children }) {
     return (
@@ -8,6 +9,9 @@ export default function PublicLayout({ children }) {
                 <Link href="/" className="font-bold text-xl">
                     LyricsHub
                 </Link>
+
+                    {/* SEARCH BAR */}
+                    <SearchBar />
 
                 <div className="space-x-4">
                     <Link href="/songs">Songs</Link>
