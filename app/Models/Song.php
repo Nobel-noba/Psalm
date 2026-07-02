@@ -1,5 +1,7 @@
 <?php
+namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Laravel\Scout\Searchable;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;

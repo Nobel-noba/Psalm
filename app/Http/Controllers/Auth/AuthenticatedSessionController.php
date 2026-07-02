@@ -32,8 +32,13 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
+        if ($request->user()->hasRole('superadmin') || $request->user()->hasRole('admin') || $request->user()->hasRole('editor')) {
+            return redirect()->intended('/admin/dashboard');
+        }
+        
+        return redirect()->intended('/');
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**
