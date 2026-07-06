@@ -8,6 +8,7 @@ class Lyric extends Model
         'song_id',
         'content',
         'version_label',
+        'is_default',
     ];
 
     public function song()

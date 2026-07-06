@@ -6,10 +6,13 @@ use App\Http\Controllers\Controller;
 
 use App\Models\Song;
 use App\Models\Category;
+use App\Models\Genre;
+use App\Models\Language;
+use App\Models\Style;
 use App\Services\SongService;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-
+use App\Http\Requests\SongRequest;
 class SongController extends Controller
 {
     use AuthorizesRequests;
@@ -30,22 +33,25 @@ class SongController extends Controller
     {
         return inertia('Admin/Songs/Create', [
             'categories' => Category::all(),
+            'genres' => Genre::all(),
+            'languages' => Language::all(),
+            'styles' => Style::all(),
         ]);
     }
 
-    public function store(Request $request)
+    public function store(SongRequest $request)
     {
         $this->authorize('create', Song::class);
         $data = $request->validate([
             'title' => 'required',
             'artist' => 'required',
             'album' => 'nullable',
-            'genre' => 'nullable',
-            'language' => 'nullable',
+            'genre_id' => 'nullable',
+            'language_id' => 'nullable',
             'idea' => 'nullable',
             'transpose' => 'nullable',
             'original_key' => 'nullable',
-            'style' => 'nullable',
+            'style_id' => 'nullable',
             'status' => 'required',
             'lyrics' => 'nullable',
             'category_ids' => 'array',
@@ -62,21 +68,24 @@ class SongController extends Controller
         return inertia('Admin/Songs/Edit', [
             'song' => $song->load(['lyrics', 'categories']),
             'categories' => Category::all(),
+            'genres' => Genre::all(),
+            'languages' => Language::all(),
+            'styles' => Style::all(),
         ]);
     }
 
-    public function update(Request $request, Song $song)
+    public function update(SongRequest $request, Song $song)
     {
         $data = $request->validate([
             'title' => 'required',
             'artist' => 'required',
             'album' => 'nullable',
-            'genre' => 'nullable',
-            'language' => 'nullable',
+            'genre_id' => 'nullable',
+            'language_id' => 'nullable',
             'idea' => 'nullable',
             'transpose' => 'nullable',
             'original_key' => 'nullable',
-            'style' => 'nullable',
+            'style_id' => 'nullable',
             'status' => 'required',
             'lyrics' => 'nullable',
             'version_label' => 'nullable',

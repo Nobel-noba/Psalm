@@ -5,22 +5,23 @@ use Illuminate\Database\Eloquent\Model;
 use Laravel\Scout\Searchable;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
-
+use Illuminate\Database\Eloquent\SoftDeletes;
 class Song extends Model
 {
     use Searchable;
     use HasSlug;
+    use SoftDeletes;
 
     protected $fillable = [
         'title',
         'artist',
         'album',
-        'genre',
-        'language',
+        'genre_id',
+        'language_id',
+        'style_id',
         'idea',
         'transpose',
         'original_key',
-        'style',
         'status',
         'scraped_from',
         'created_by',
@@ -63,5 +64,20 @@ class Song extends Model
             'artist' => $this->artist,
             'album' => $this->album,
         ];
+    }
+
+    public function genre()
+    {
+        return $this->belongsTo(Genre::class);
+    }
+
+    public function language()
+    {
+        return $this->belongsTo(Language::class);
+    }
+
+    public function style()
+    {
+        return $this->belongsTo(Style::class);
     }
 }

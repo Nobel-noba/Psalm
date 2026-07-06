@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             SuperAdminSeeder::class,
+            LanguageSeeder::class,
+            StyleSeeder::class,
+            GenreSeeder::class,
         ]);
         // User::factory()->create([
         //     'name' => 'Test User',

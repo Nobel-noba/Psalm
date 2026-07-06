@@ -7,6 +7,7 @@ use Inertia\Inertia;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ReferenceDataController;
 
 
 Route::get('/', function () {
@@ -27,13 +28,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-Route::middleware(['auth'])->group(function () {
+// Route::middleware(['auth'])->group(function () {
 
-    Route::get('/admin/dashboard', function () {
-        return inertia('Admin/Dashboard');
-    })->middleware('role:superadmin|admin|editor');
+//     Route::get('/admin/dashboard', function () {
+//         return inertia('Admin/Dashboard');
+//     })->middleware('role:superadmin|admin|editor');
 
-});
+// });
 
 Route::get('/auth/google', [GoogleController::class, 'redirect']);
 Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
@@ -46,13 +47,21 @@ Route::prefix('admin')
         // SONGS CRUD
         Route::get('/songs', [\App\Http\Controllers\Admin\SongController::class, 'index']);
         Route::get('/songs/create', [\App\Http\Controllers\Admin\SongController::class, 'create']);
-        Route::post('/songs', [\App\Http\Controllers\Admin\SongController::class, 'store']);
+        Route::post('/songs', [\App\Http\Controllers\Admin\SongController::class, 'store'])->name('admin.songs.store');
         Route::get('/songs/{song}/edit', [\App\Http\Controllers\Admin\SongController::class, 'edit']);
         Route::put('/songs/{song}', [\App\Http\Controllers\Admin\SongController::class, 'update']);
         Route::delete('/songs/{song}', [\App\Http\Controllers\Admin\SongController::class, 'destroy']);
 
         Route::get('/songs/{song}', [\App\Http\Controllers\Admin\SongController::class, 'show']);
         Route::get('/dashboard', [DashboardController::class, 'index']);
+
+        Route::prefix('reference-data')
+            ->group( function(){
+                Route::get('{type}', [ReferenceDataController::class, 'index']);
+                Route::post('{type}', [ReferenceDataController::class, 'store']);
+                Route::put('{type}/{id}', [ReferenceDataController::class, 'update']);
+                Route::delete('{type}/{id}', [ReferenceDataController::class, 'destroy']);
+        });
     });
 
 
