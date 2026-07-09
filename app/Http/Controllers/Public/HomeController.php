@@ -5,22 +5,41 @@ use App\Http\Controllers\Controller;
 use App\Models\Song;
 use Illuminate\Http\Request;
 use App\Models\Category;
-
+use App\Models\Genre;
+use App\Models\Style;
+use Inertia\Inertia;
 class HomeController extends Controller
 {
     public function index()
     {
-        return inertia('Public/Home', [
-            'latestSongs' => Song::where('status', 'published')
-                ->latest()
-                ->take(6)
-                ->get(),
+        $songs = Song::query()
+            ->with([
+                'categories',
+                'lyrics',
+                'genre',
+                'language',
+                'style'
+            ])
+            ->where('status', 'published')
+            ->latest()
+            ->take(6)
+            ->get();
 
-            'featuredSongs' => Song::where('status', 'published')
-                ->inRandomOrder()
-                ->take(6)
-                ->get(),
-        ]);
+            return Inertia::render('Public/Home', [
+
+                'songs' => $songs,
+    
+    
+                'genres' => Genre::query()
+                    ->orderBy('name')
+                    ->get(),
+    
+    
+                'styles' => Style::query()
+                    ->orderBy('name')
+                    ->get(),
+    
+            ]);
     }
 
     public function songs(Request $request)

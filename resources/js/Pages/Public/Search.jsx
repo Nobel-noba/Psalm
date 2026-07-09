@@ -1,4 +1,4 @@
-import PublicLayout from "@/Layouts/PublicLayout";
+import PublicLayout from "@/Layouts/PublicLayout2";
 import { Link } from "@inertiajs/react";
 
 export default function Search({ songs, query }) {

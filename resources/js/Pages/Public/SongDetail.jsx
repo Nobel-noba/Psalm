@@ -1,4 +1,4 @@
-import PublicLayout from "@/Layouts/PublicLayout";
+import PublicLayout from "@/Layouts/PublicLayout2";
 import { useState } from "react";
 
 export default function SongDetail({ song }) {

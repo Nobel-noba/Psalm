@@ -9,6 +9,7 @@ use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReferenceDataController;
 use App\Http\Controllers\Admin\ScraperController;
+use App\Http\Controllers\Admin\SearchController;
 
 
 Route::get('/', function () {
@@ -73,14 +74,38 @@ Route::prefix('admin')
 
 
 
-    Route::get('/', [HomeController::class, 'index']);
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
-Route::get('/songs', [HomeController::class, 'songs']);
-Route::get('/songs/{song}', [HomeController::class, 'show']);
-Route::get('/search', [HomeController::class, 'search']);
-Route::get('/songs/{song:slug}', [HomeController::class, 'show']);
-Route::get('/categories/{category:slug}', [HomeController::class, 'category']);
-Route::get('/api/search/suggestions', [HomeController::class, 'suggestions']);
+
+
+Route::get('/songs', [HomeController::class, 'songs'])
+    ->name('songs.index');
+
+
+Route::get('/songs/{song:slug}', [HomeController::class, 'show'])
+    ->name('songs.show');
+
+
+Route::get('/search', [HomeController::class, 'search'])
+    ->name('songs.search');
+
+
+Route::get('/categories/{category:slug}', [HomeController::class, 'category'])
+    ->name('categories.show');
+
+
+Route::get('/api/search/suggestions', [HomeController::class, 'suggestions'])
+    ->name('search.suggestions');
+
+Route::get(
+    '/search/suggestions',
+    [
+        SearchController::class,
+        'suggestions'
+    ]
+)
+->name('search.suggestions');
 
 
 require __DIR__.'/auth.php';

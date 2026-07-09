@@ -1,28 +1,18 @@
-import { Link } from "@inertiajs/react";
-import SearchBar from "@/Components/Public/SearchBar";
+import Navbar from "@/Components/Public/Navbar";
+import Footer from "@/Components/Public/Footer";
 
 export default function PublicLayout({ children }) {
     return (
-        <div className="min-h-screen bg-gray-50">
-            {/* Navbar */}
-            <nav className="bg-white shadow px-6 py-4 flex justify-between">
-                <Link href="/" className="font-bold text-xl">
-                    LyricsHub
-                </Link>
+        <div className="min-h-screen bg-slate-50 flex flex-col">
 
-                    {/* SEARCH BAR */}
-                    <SearchBar />
+            <Navbar />
 
-                <div className="space-x-4">
-                    <Link href="/songs">Songs</Link>
-                    <Link href="/categories">Categories</Link>
-                </div>
-            </nav>
-
-            {/* Content */}
-            <main className="max-w-6xl mx-auto p-6">
+            <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
                 {children}
             </main>
+
+            <Footer />
+
         </div>
     );
 }
