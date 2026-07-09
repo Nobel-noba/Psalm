@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReferenceDataController;
+use App\Http\Controllers\Admin\ScraperController;
 
 
 Route::get('/', function () {
@@ -55,6 +56,11 @@ Route::prefix('admin')
         Route::get('/songs/{song}', [\App\Http\Controllers\Admin\SongController::class, 'show']);
         Route::get('/dashboard', [DashboardController::class, 'index']);
 
+
+        Route::get('/scraper', [ScraperController::class, 'index']);
+        Route::post('/scraper/preview', [ScraperController::class, 'preview']);
+        Route::post('/scraper/save', [ScraperController::class, 'save']);
+
         Route::prefix('reference-data')
             ->group( function(){
                 Route::get('{type}', [ReferenceDataController::class, 'index']);
@@ -62,11 +68,12 @@ Route::prefix('admin')
                 Route::put('{type}/{id}', [ReferenceDataController::class, 'update']);
                 Route::delete('{type}/{id}', [ReferenceDataController::class, 'destroy']);
         });
-    });
+});
 
 
 
-Route::get('/', [HomeController::class, 'index']);
+
+    Route::get('/', [HomeController::class, 'index']);
 
 Route::get('/songs', [HomeController::class, 'songs']);
 Route::get('/songs/{song}', [HomeController::class, 'show']);

@@ -12,6 +12,9 @@ use App\Policies\CategoryPolicy;
 use App\Policies\UserPolicy;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use App\Services\Scraper\Providers\WikiScraper;
+use App\Services\Scraper\ScraperService;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,6 +23,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+
+        $this->app->bind(ScraperService::class, function ($app) {
+
+            return new ScraperService([
+                new WikiScraper(),
+                // new AzLyricsScraper(),
+            ]);
+        });
         //
     }
 
