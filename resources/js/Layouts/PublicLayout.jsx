@@ -1,5 +1,6 @@
 import Navbar from "@/Components/Public/Navbar";
 import Footer from "@/Components/Public/Footer";
+import AIChat from "@/Components/AIChat";
 
 export default function PublicLayout({ children }) {
     return (
@@ -12,6 +13,7 @@ export default function PublicLayout({ children }) {
             </main>
 
             <Footer />
+            <AIChat />
 
         </div>
     );
