@@ -11,6 +11,8 @@ use App\Http\Controllers\Admin\ReferenceDataController;
 use App\Http\Controllers\Admin\ScraperController;
 use App\Http\Controllers\Admin\SearchController;
 use App\Services\GeminiService;
+use App\Http\Controllers\AIController;
+
 
 
 
@@ -118,5 +120,18 @@ Route::get('/gemini-test', function (GeminiService $gemini) {
 
 });
 
+
+// Route::post('/ai/song-search', [AIController::class, 'songSearch'])
+//     ->name('ai.song-search');
+
+// Route::get('/ai-test', function (App\Services\GeminiService $gemini) {
+
+//     return response()->json([
+//         'reply' => $gemini->ask(
+//             'Recommend a worship song about hope.'
+//         )
+//     ]);
+
+// });
 
 require __DIR__.'/auth.php';
