@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReferenceDataController;
 use App\Http\Controllers\Admin\ScraperController;
 use App\Http\Controllers\Admin\SearchController;
+use App\Services\GeminiService;
+
 
 
 Route::get('/', function () {
@@ -95,7 +97,7 @@ Route::get('/categories/{category:slug}', [HomeController::class, 'category'])
     ->name('categories.show');
 
 
-Route::get('/api/search/suggestions', [HomeController::class, 'suggestions'])
+Route::get('/search/suggestions', [HomeController::class, 'suggestions'])
     ->name('search.suggestions');
 
 Route::get(
@@ -106,6 +108,15 @@ Route::get(
     ]
 )
 ->name('search.suggestions');
+
+
+Route::get('/gemini-test', function (GeminiService $gemini) {
+
+    return $gemini->ask(
+        'Say hello in one sentence.'
+    );
+
+});
 
 
 require __DIR__.'/auth.php';

@@ -139,7 +139,7 @@ export default function Home({ songs, genres, styles }) {
                         {songs.map((song) => (
                             <SongCard
                                 key={song.id}
-                                song={song.name}
+                                song={song.title}
                                 href={route(
                                     "songs.show",
                                     song.slug

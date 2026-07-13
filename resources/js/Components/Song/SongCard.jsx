@@ -8,6 +8,11 @@ import {
 } from "lucide-react";
 
 export default function SongCard({ song, href }) {
+
+    // interface SongCardProps {
+    //     song: Song;
+    //     href:string;
+    // }
     return (
         <Link
             href={href}
@@ -16,9 +21,9 @@ export default function SongCard({ song, href }) {
             <div>
                 {/* Genre & Categories */}
                 <div className="flex justify-between items-start gap-2 mb-3">
-                    <span className="px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-semibold uppercase">
+                    {/* <span className="px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-semibold uppercase">
                         {song?.genre || "Uncategorized"}
-                    </span>
+                    </span> */}
 
                     <div className="flex flex-wrap justify-end gap-1">
                         {song?.categories?.map((category) => (
@@ -61,10 +66,10 @@ export default function SongCard({ song, href }) {
                         </div>
                     )}
 
-                    {song?.style && (
+                    {/* {song?.style && (
                         <div className="flex items-center gap-1">
                             <Sparkles className="w-3.5 h-3.5" />
-                            <span>{song.style}</span>
+                            <span>{song?.style}</span>
                         </div>
                     )}
 
@@ -73,7 +78,7 @@ export default function SongCard({ song, href }) {
                             <Globe className="w-3.5 h-3.5" />
                             <span>{song.language}</span>
                         </div>
-                    )}
+                    )} */}
 
                     {song?.album && (
                         <div className="flex items-center gap-1">
