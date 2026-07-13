@@ -5,21 +5,24 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Song;
 use Illuminate\Http\Request;
-use App\Services\GeminiService;
+// use App\Services\GeminiService;
+use App\Services\GroqService;
 
 class AiSearchController extends Controller
 {
-    public function search(Request $request, GeminiService $gemini)
+    public function search(Request $request, GroqService $groq)
     {
         $request->validate([
-            'message' => 'required|string'
+            'message' => 'required|string',
+            'history' => ['nullable', 'array'],
         ]);
 
 
         // Gemini filters will be inserted here
-        $filters = $gemini
-            ->extractSongFilters(
-                $request->message
+        $filters = $groq
+            ->extractFilters(
+                $request->message,
+                $request->history ?? []
             );
 
 

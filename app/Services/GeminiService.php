@@ -50,8 +50,21 @@ class GeminiService
 
 
 
-    public function extractSongFilters(string $message): array
+    public function extractSongFilters(string $message,array $history = []): array
     {
+
+        $conversation = "";
+
+        foreach ($history as $item) {
+
+            if (($item['role'] ?? '') === 'user') {
+                $conversation .= "User: {$item['text']}\n";
+            }
+
+            if (($item['role'] ?? '') === 'assistant' && isset($item['text'])) {
+                $conversation .= "Assistant: {$item['text']}\n";
+            }
+        }
 
         $prompt = <<<PROMPT
 
@@ -96,9 +109,25 @@ class GeminiService
         - Do not add explanations.
         - Do not use markdown.
 
-        User request:
+        Conversation so far:
+
+        $conversation
+
+        Latest user request:
 
         $message
+
+        Understand the latest request in the context of the previous conversation.
+
+        If the user refers to:
+        - "that one"
+        - "the previous songs"
+        - "something slower"
+        - "another one"
+
+        use the previous conversation to understand what they mean.
+
+        Return ONLY JSON.
 
         PROMPT;
 
