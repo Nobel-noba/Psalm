@@ -6,7 +6,7 @@ class AISongSearchService
 {
 
     public function __construct(
-        protected GeminiService $gemini
+        protected GroqService $groq
     ) {}
 
 
@@ -51,7 +51,7 @@ class AISongSearchService
             PROMPT;
 
 
-        $response = $this->gemini->ask($prompt);
+        $response = $this->groq->ask($prompt);
 
 
         $response = trim($response);

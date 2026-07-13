@@ -1,19 +1,54 @@
 <?php
 
 namespace App\Services;
+use Illuminate\Support\Facades\Http;
 
 use OpenAI;
 
 class GroqService
 {
     protected $client;
+    protected string $apiKey;
 
     public function __construct()
     {
+        $this->apiKey = config('services.groq.api_key');
         $this->client = OpenAI::factory()
             ->withApiKey(env('GROQ_API_KEY'))
             ->withBaseUri('https://api.groq.com/openai/v1')
             ->make();
+    }
+
+
+    protected string $baseUrl = 'https://api.groq.com/openai/v1';
+
+
+    public function ask(string $prompt): ?string
+    {
+        $response = Http::withToken($this->apiKey)
+            ->post("{$this->baseUrl}/chat/completions", [
+                'model' => config('services.groq.model', 'llama-3.3-70b-versatile'),
+
+                'messages' => [
+                    [
+                        'role' => 'user',
+                        'content' => $prompt,
+                    ],
+                ],
+
+                'temperature' => 0.3,
+            ]);
+
+        if ($response->failed()) {
+            throw new \Exception(
+                'Groq API Error: ' . $response->body()
+            );
+        }
+
+        return data_get(
+            $response->json(),
+            'choices.0.message.content'
+        );
     }
 
     public function extractFilters(string $prompt): array
