@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Song;
 use Illuminate\Http\Request;
+use App\Services\GeminiService;
 
 class AiSearchController extends Controller
 {
-    public function search(Request $request)
+    public function search(Request $request, GeminiService $gemini)
     {
         $request->validate([
             'message' => 'required|string'
@@ -16,13 +17,10 @@ class AiSearchController extends Controller
 
 
         // Gemini filters will be inserted here
-        $filters = [
-            "keywords" => [],
-            "genre" => null,
-            "language" => null,
-            "style" => null,
-            "theme" => null,
-        ];
+        $filters = $gemini
+            ->extractSongFilters(
+                $request->message
+            );
 
 
         $songs = Song::query()
